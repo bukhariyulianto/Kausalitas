@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Mengapa Jepang Maju?</title>
+    
+    <!-- Google Fonts: Poppins for modern UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(-5%)' },
+                            '50%': { transform: 'translateY(0)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .slide-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .slide-hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .slide-visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-screen w-screen overflow-hidden flex flex-col">
+
+    <!-- LANDING PAGE -->
+    <div id="landing-page" class="absolute inset-0 z-50 flex items-center justify-center p-4 transition-all duration-700 bg-slate-50/90 backdrop-blur-sm">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl shadow-blue-900/10 overflow-hidden transform transition-all hover:scale-[1.02] duration-300">
+            <div class="h-56 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 relative flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                <i data-lucide="globe-2" class="w-24 h-24 text-white opacity-90 relative z-10 animate-bounce-soft"></i>
+            </div>
+            <div class="p-8 text-center space-y-6">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold tracking-widest uppercase mb-3">Modul Interaktif</span>
+                    <h1 class="text-2xl font-bold text-slate-800 leading-tight">Mengapa Jepang Lebih Maju?</h1>
+                </div>
+                <p class="text-slate-500 text-sm leading-relaxed">Pahami sunatullah dan ajaran agama lewat perjalanan visual yang interaktif. <br><span class="text-xs text-blue-500 font-semibold mt-2 block">(Nyalakan suara untuk pengalaman terbaik)</span></p>
+                
+                <button onclick="startApp()" class="w-full flex items-center justify-center space-x-2 bg-slate-900 hover:bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg transition-all duration-300 transform active:scale-95 shadow-xl shadow-slate-200 hover:shadow-blue-200">
+                    <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                    <span>Mulai Belajar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP INTERFACE -->
+    <div id="main-app" class="hidden flex-col h-full w-full relative">
+        
+        <!-- Header -->
+        <header class="glass-panel sticky top-0 z-40 px-4 md:px-8 py-4 flex justify-between items-center shadow-sm">
+            <div class="flex-1 max-w-3xl mx-auto flex items-center justify-between w-full">
+                <div class="flex-1 mr-6">
+                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden shadow-inner">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500 ease-out rounded-full" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <button onclick="toggleSound()" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors shadow-sm focus:outline-none" title="Toggle Sound">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Slide Area -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden relative flex items-center justify-center p-4 pb-24 md:pb-4">
+            <div id="slide-container" class="w-full max-w-4xl min-h-[60vh] slide-transition animate-fade-in-up">
+                <!-- Slide content will be injected here -->
+            </div>
+        </main>
+
+        <!-- Footer Navigation -->
+        <footer class="glass-panel fixed bottom-0 left-0 right-0 md:relative md:mt-auto border-t border-slate-200 p-4 z-40">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+                <button id="btn-prev" onclick="prevSlide()" class="flex items-center px-4 py-2.5 rounded-xl font-medium transition-all text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+                    <i data-lucide="chevron-left" class="w-5 h-5 mr-1"></i> <span class="hidden md:inline">Sebelumnya</span>
+                </button>
+                
+                <div class="flex space-x-1" id="slide-dots">
+                    <!-- Dots will be injected here -->
+                </div>
+
+                <button id="btn-next" onclick="nextSlide()" class="flex items-center px-6 py-2.5 rounded-xl font-bold shadow-md transition-all bg-blue-600 hover:bg-blue-700 text-white transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+                    <span class="hidden md:inline mr-1" id="btn-next-text">Selanjutnya</span> <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Decorative Background -->
+        <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-40">
+            <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-[100px] animate-pulse"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-emerald-300 rounded-full mix-blend-multiply filter blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        let state = {
+            currentSlide: 0,
+            soundEnabled: true,
+            fireTouched: false,
+            selectedStudent: null,
+            quizStep: 0,
+            score: 0,
+            showExplanation: false,
+            selectedAnswer: null
+        };
+
+        // ==========================================
+        // AUDIO ENGINE (Web Audio API)
+        // ==========================================
+        let audioCtx = null;
+        
+        const initAudio = () => {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        };
+
+        const playTone = (freq, type, duration, vol = 0.1, slideFreq = null) => {
+            if (!audioCtx || !state.soundEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            if (slideFreq) {
+                osc.frequency.exponentialRampToValueAtTime(slideFreq, audioCtx.currentTime + duration);
+            }
+            
+            gainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        };
+
+        const sounds = {
+            click: () => playTone(600, 'sine', 0.1, 0.05, 200),
+            transition: () => playTone(300, 'sine', 0.2, 0.02, 100),
+            success: () => {
+                if(!audioCtx || !state.soundEnabled) return;
+                const now = audioCtx.currentTime;
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.05, now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.3);
+                });
+            },
+            fail: () => playTone(200, 'sawtooth', 0.4, 0.05, 100),
+        };
+
+        const playSound = (type) => {
+            if (sounds[type]) sounds[type]();
+        };
+
+        window.toggleSound = () => {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (state.soundEnabled) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                playSound('click');
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+            }
+            lucide.createIcons();
+        };
+
+        // ==========================================
+        // QUIZ DATA & LOGIC
+        // ==========================================
+        const quizData = [
+            {
+                q: "Apa yang dimaksud dengan Sunatullah Kauniyah?",
+                options: [
+                    { text: "Aturan cara beribadah yang hanya ada di masjid", correct: false },
+                    { text: "Hukum alam & sebab-akibat yang berlaku untuk SEMUA manusia", correct: true },
+                    { text: "Hukum khusus yang menjamin kesuksesan umat Islam", correct: false }
+                ],
+                explanation: "Sunatullah Kauniyah adalah hukum alam (sebab-akibat) yang Allah tetapkan di alam semesta. Contoh: 'siapa belajar dia pintar', ini berlaku bagi siapa saja tanpa memandang agama."
+            },
+            {
+                q: "Mengapa Kenji (non-Muslim) mendapat nilai lebih baik dari Ahmad (Muslim taat)?",
+                options: [
+                    { text: "Karena dunia memang tidak adil bagi umat Islam", correct: false },
+                    { text: "Karena Kenji mengambil 'sebab-sebab' keberhasilan (disiplin & belajar)", correct: true },
+                    { text: "Karena ibadah Ahmad kurang khusyuk", correct: false }
+                ],
+                explanation: "Nilai ujian duniawi tunduk pada hukum alam (belajar = pintar). Kenji mengamalkan sunatullah ini, sementara Ahmad mengabaikannya meski ia rajin ibadah ritual."
+            },
+            {
+                q: "Menurut modul ini, seorang Muslim yang ideal seharusnya...",
+                options: [
+                    { text: "Fokus beribadah saja, membiarkan urusan dunia diatur orang lain", correct: false },
+                    { text: "Memadukan keduanya: Berprestasi di dunia & taat pada Syariat", correct: true },
+                    { text: "Meninggalkan agama sementara demi mengejar kemajuan teknologi", correct: false }
+                ],
+                explanation: "Islam tidak menyuruh kita memilih salah satu. Seorang Muslim harusnya taat pada Allah (Syariat) SEKALIGUS menjadi rahmat bagi alam dengan berkarya dan berilmu (Sunatullah)."
+            }
+        ];
+
+        // ==========================================
+        // SLIDES CONTENT GENERATORS
+        // ==========================================
+        const slides = [
+            // Slide 0: Intro
+            () => `
+                <div class="flex flex-col items-center justify-center h-full text-center space-y-8 py-10">
+                    <div class="w-28 h-28 bg-blue-50 rounded-full flex items-center justify-center mb-4 shadow-inner ring-4 ring-blue-100">
+                        <i data-lucide="globe" class="w-14 h-14 text-blue-600"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 tracking-tight leading-tight">
+                            Mengapa Jepang <br/><span class="text-blue-600">Lebih Maju?</span>
+                        </h1>
+                        <h2 class="text-xl md:text-2xl text-slate-500 font-medium">
+                            Apakah Allah Lebih Mencintai Mereka?
+                        </h2>
+                    </div>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-emerald-400 rounded-full"></div>
+                    <p class="text-slate-500 max-w-md mx-auto text-lg">
+                        Pertanyaan sederhana yang jawabannya akan mengubah cara pandangmu tentang kehidupan.
+                    </p>
+                </div>
+            `,
+            
+            // Slide 1: The Paradox
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-8 px-4 md:px-8 py-8">
+                    <div class="text-center mb-4">
+                        <span class="inline-block px-4 py-1.5 bg-slate-100 text-slate-600 rounded-full font-semibold text-sm mb-4">Sebuah Pertanyaan 💭</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Pernah kepikiran nggak...</h2>
+                    </div>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-blue-500"></div>
+                        <p class="text-lg md:text-xl text-slate-700 font-medium italic">
+                            "Kalau Islam itu agama yang benar, kenapa banyak negara mayoritas Muslim justru tertinggal?"
+                        </p>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <p class="font-semibold text-slate-500 mb-6 uppercase tracking-wider text-sm">Sementara Jepang punya:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                            ${[
+                                { icon: 'train-front', label: "Kereta Cepat", color: "text-blue-600", bg: "bg-blue-50" },
+                                { icon: 'factory', label: "Industri", color: "text-orange-600", bg: "bg-orange-50" },
+                                { icon: 'bot', label: "Robotika", color: "text-purple-600", bg: "bg-purple-50" },
+                                { icon: 'leaf', label: "Lingkungan", color: "text-emerald-600", bg: "bg-emerald-50" }
+                            ].map(item => `
+                                <div class="${item.bg} p-5 rounded-2xl flex flex-col items-center justify-center text-center transition-transform hover:-translate-y-1 hover:shadow-md">
+                                    <i data-lucide="${item.icon}" class="w-8 h-8 ${item.color} mb-3"></i>
+                                    <span class="text-sm font-bold text-slate-700">${item.label}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            // Slide 2: The Fire Analogy
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-8 px-4 md:px-8 py-8 text-center">
+                    <div>
+                        <span class="inline-block px-4 py-1.5 bg-orange-100 text-orange-700 rounded-full font-semibold text-sm mb-4">Konsep Dasar 🌍</span>
+                        <h2 class="text-3xl font-bold text-slate-800">Hukum Alam (Sunatullah)</h2>
+                        <p class="text-slate-500 mt-3 text-lg max-w-xl mx-auto">Allah menciptakan aturan sebab-akibat yang berlaku untuk <b>semua manusia</b> tanpa terkecuali.</p>
+                    </div>
+                    
+                    <div id="fire-box" class="${state.fireTouched ? 'bg-red-50 border-red-200' : 'bg-orange-50/50 border-orange-200'} border-2 rounded-3xl p-8 max-w-lg mx-auto w-full transition-all duration-500 shadow-sm relative overflow-hidden">
+                        ${state.fireTouched ? '<div class="absolute inset-0 bg-red-500 opacity-5 animate-pulse"></div>' : ''}
+                        
+                        <div class="relative z-10">
+                            <i data-lucide="flame" class="w-20 h-20 mx-auto mb-6 ${state.fireTouched ? 'text-red-500 animate-pulse' : 'text-orange-400'}"></i>
+                            <p class="mb-8 font-medium text-slate-700 text-lg">
+                                Jika seorang <span class="font-bold text-blue-600">Muslim taat</span> dan seorang <span class="font-bold text-slate-600">Ateis</span> sama-sama memasukkan tangan ke dalam api...
+                            </p>
+                            
+                            ${!state.fireTouched ? `
+                                <button onclick="window.touchFire()" class="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-red-200 transform transition active:scale-95 text-lg w-full md:w-auto animate-pulse-fast">
+                                    Coba Masukkan Tangan! 🔥
+                                </button>
+                            ` : `
+                                <div class="bg-red-100 text-red-700 p-5 rounded-2xl font-bold text-xl border border-red-200 shadow-inner animate-shake">
+                                    Keduanya Pasti Terbakar! 💥
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                    
+                    ${state.fireTouched ? `
+                        <div class="animate-fade-in-up text-slate-700 bg-white p-6 rounded-2xl shadow-md border border-slate-100 max-w-lg mx-auto w-full flex items-start text-left">
+                            <i data-lucide="info" class="w-6 h-6 text-blue-500 mr-4 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <span class="font-bold text-blue-600 block mb-1">Kesimpulan:</span> 
+                                Alam semesta tidak membedakan KTP/agama untuk urusan dunia. 
+                                <span class="block mt-2 font-medium bg-slate-50 p-2 rounded-lg">Menanam = Panen.<br/>Riset = Teknologi maju.</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `,
+
+            // Slide 3: Why Japan?
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-8 px-4 md:px-8 py-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-100">
+                            <div class="w-6 h-6 bg-red-600 rounded-full"></div>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-800">Lalu, Mengapa Jepang Maju?</h2>
+                        <p class="text-slate-500 mt-3 text-lg">Bukan karena agamanya, tapi karena mereka <b class="text-blue-600">mengambil sebab-sebab</b> kemajuan duniawi.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        ${[
+                            { title: "Disiplin Waktu", desc: "Ketepatan waktu hingga hitungan detik.", icon: 'clock', color: "bg-blue-100 text-blue-600" },
+                            { title: "Budaya Membaca", desc: "Membaca di kereta, taman, di mana saja.", icon: 'book-open', color: "bg-indigo-100 text-indigo-600" },
+                            { title: "Inovasi & Kaizen", desc: "Terus memperbaiki kualitas tiap hari.", icon: 'cpu', color: "bg-purple-100 text-purple-600" },
+                            { title: "Kebersihan Total", desc: "Malu jika membuang sampah sembarangan.", icon: 'sparkles', color: "bg-teal-100 text-teal-600" },
+                        ].map(item => `
+                            <div class="flex items-center p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100 group">
+                                <div class="p-4 rounded-xl ${item.color} mr-5 transition-transform group-hover:scale-110">
+                                    <i data-lucide="${item.icon}" class="w-7 h-7"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-lg">${item.title}</h3>
+                                    <p class="text-sm text-slate-500 mt-1">${item.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `,
+
+            // Slide 4: Islam
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-8 px-4 md:px-8 py-8">
+                    <div class="text-center">
+                        <i data-lucide="book-heart" class="w-16 h-16 text-emerald-600 mx-auto mb-4"></i>
+                        <h2 class="text-3xl font-bold text-slate-800">Bukankah Islam Mengajarkan Itu?</h2>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl p-8 relative overflow-hidden shadow-inner">
+                        <div class="absolute -right-10 -bottom-10 opacity-10">
+                            <i data-lucide="moon-star" class="w-64 h-64 text-emerald-900"></i>
+                        </div>
+                        <ul class="space-y-5 relative z-10 text-emerald-900 text-lg">
+                            <li class="flex items-center bg-white/60 p-3 rounded-xl backdrop-blur-sm"><i data-lucide="check-circle-2" class="w-6 h-6 mr-4 text-emerald-600"></i> Wahyu pertama: <b class="ml-1"> "Iqra" (Bacalah)</b></li>
+                            <li class="flex items-center bg-white/60 p-3 rounded-xl backdrop-blur-sm"><i data-lucide="check-circle-2" class="w-6 h-6 mr-4 text-emerald-600"></i> Hadits: <b class="ml-1"> "Kebersihan sebagian iman"</b></li>
+                            <li class="flex items-center bg-white/60 p-3 rounded-xl backdrop-blur-sm"><i data-lucide="check-circle-2" class="w-6 h-6 mr-4 text-emerald-600"></i> Sifat Nabi: <b class="ml-1"> Al-Amin (Amanah & Jujur)</b></li>
+                            <li class="flex items-center bg-white/60 p-3 rounded-xl backdrop-blur-sm"><i data-lucide="check-circle-2" class="w-6 h-6 mr-4 text-emerald-600"></i> Sumpah Allah: <b class="ml-1"> "Demi Waktu (Masa)"</b></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-red-50 p-6 rounded-2xl text-center border border-red-100 relative shadow-sm">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Ironi</div>
+                        <p class="text-red-800 text-lg">
+                            Nilai-nilai kemajuan itu <b class="font-extrabold">ADA</b> dalam Islam.<br/>
+                            Masalahnya: <span class="font-bold underline decoration-red-400 decoration-2 underline-offset-4">Apakah kita mengamalkannya?</span>
+                        </p>
+                    </div>
+                </div>
+            `,
+
+            // Slide 5: Interactive Analogy (Ahmad vs Kenji)
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-6 px-4 md:px-8 py-8">
+                    <div class="text-center mb-2">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Studi Kasus ⚖️</h2>
+                        <p class="text-slate-500 mt-2">Besok ada Ujian Matematika. Siapa yang akan dapat nilai A?</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Ahmad -->
+                        <div onclick="window.selectStudent('Ahmad')" 
+                             class="cursor-pointer border-2 rounded-3xl p-6 transition-all duration-300 relative bg-white
+                             ${state.selectedStudent === 'Ahmad' ? 'border-red-500 shadow-lg shadow-red-100 scale-[1.02] bg-red-50/30' : 'border-slate-200 hover:border-slate-300 hover:shadow-md'}">
+                            ${state.selectedStudent === 'Ahmad' ? '<div class="absolute top-4 right-4"><i data-lucide="x-circle" class="text-red-500 w-8 h-8 animate-shake"></i></div>' : ''}
+                            <div class="text-center mb-5">
+                                <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl ring-4 ring-white shadow-sm">👨🏽</div>
+                                <h3 class="font-bold text-xl text-slate-800">Ahmad</h3>
+                                <span class="inline-block mt-1 text-xs font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Muslim Taat</span>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-3 font-medium bg-slate-50 p-4 rounded-2xl">
+                                <li class="flex items-center"><span class="mr-2 text-green-500 text-lg">✅</span> Rajin shalat berjamaah</li>
+                                <li class="flex items-center"><span class="mr-2 text-red-500 text-lg">❌</span> Main game/sosmed 8 jam</li>
+                                <li class="flex items-center"><span class="mr-2 text-red-500 text-lg">❌</span> Tidur larut malam</li>
+                                <li class="flex items-center"><span class="mr-2 text-red-500 text-lg">❌</span> Sama sekali tidak belajar</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Kenji -->
+                        <div onclick="window.selectStudent('Kenji')" 
+                             class="cursor-pointer border-2 rounded-3xl p-6 transition-all duration-300 relative bg-white
+                             ${state.selectedStudent === 'Kenji' ? 'border-green-500 shadow-lg shadow-green-100 scale-[1.02] bg-green-50/30' : 'border-slate-200 hover:border-slate-300 hover:shadow-md'}">
+                            ${state.selectedStudent === 'Kenji' ? '<div class="absolute top-4 right-4"><i data-lucide="check-circle" class="text-green-500 w-8 h-8 animate-bounce-soft"></i></div>' : ''}
+                            <div class="text-center mb-5">
+                                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl ring-4 ring-white shadow-sm">👨🏻</div>
+                                <h3 class="font-bold text-xl text-slate-800">Kenji</h3>
+                                <span class="inline-block mt-1 text-xs font-bold bg-slate-200 text-slate-700 px-3 py-1 rounded-full">Non-Muslim</span>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-3 font-medium bg-slate-50 p-4 rounded-2xl">
+                                <li class="flex items-center"><span class="mr-2 text-green-500 text-lg">✅</span> Belajar keras berbulan-bulan</li>
+                                <li class="flex items-center"><span class="mr-2 text-green-500 text-lg">✅</span> Sangat disiplin waktu</li>
+                                <li class="flex items-center"><span class="mr-2 text-green-500 text-lg">✅</span> Melatih soal tiap hari</li>
+                                <li class="flex items-center"><span class="mr-2 text-green-500 text-lg">✅</span> Istirahat cukup</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center min-h-[80px] flex items-center justify-center mt-2">
+                        ${!state.selectedStudent ? `
+                            <div class="px-6 py-3 bg-slate-800 text-white rounded-full font-semibold animate-bounce-soft shadow-lg">
+                                Klik pada karakter yang menurutmu lulus!
+                            </div>
+                        ` : state.selectedStudent === 'Kenji' ? `
+                            <div class="bg-green-100 text-green-800 px-6 py-4 rounded-2xl font-bold text-lg animate-fade-in-up border border-green-200 shadow-sm">
+                                Tepat! 🎯 Kenji unggul di dunia karena ia mengikuti "Hukum Alam" untuk menjadi pintar.
+                            </div>
+                        ` : `
+                            <div class="bg-red-100 text-red-800 px-6 py-4 rounded-2xl font-bold text-lg animate-shake border border-red-200 shadow-sm">
+                                Kurang tepat! Doa tanpa ikhtiar (belajar) bertentangan dengan hukum sebab-akibat Allah.
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `,
+
+            // Slide 6: The Two Laws
+            () => `
+                <div class="flex flex-col h-full justify-center space-y-8 px-4 md:px-8 py-8">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold text-slate-800">2 Jenis "Ketetapan" Allah</h2>
+                        <p class="text-slate-500 mt-2">Agar tidak salah paham, mari kita bedakan urusan dunia dan akhirat.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-4 border-blue-500 hover:-translate-y-1 transition-transform">
+                            <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-5 text-blue-600">
+                                <i data-lucide="globe" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-xl mb-1">1. Sunatullah Kauniyah</h3>
+                            <p class="text-sm text-blue-600 font-bold mb-4 uppercase tracking-wider">Hukum Alam (Dunia)</p>
+                            <p class="text-slate-600 leading-relaxed">Berlaku universal untuk siapa saja (Muslim/Non-Muslim). Yang rajin akan sukses, yang malas tertinggal. <b>Mengatur kesuksesan material.</b></p>
+                        </div>
+                        
+                        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-4 border-emerald-500 hover:-translate-y-1 transition-transform">
+                            <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mb-5 text-emerald-600">
+                                <i data-lucide="heart-handshake" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-xl mb-1">2. Syariat Allah</h3>
+                            <p class="text-sm text-emerald-600 font-bold mb-4 uppercase tracking-wider">Petunjuk Hidup (Akhirat)</p>
+                            <p class="text-slate-600 leading-relaxed">Aturan tauhid, ibadah (shalat, puasa), halal-haram. Khusus bagi yang beriman untuk <b>meraih keselamatan abadi di akhirat.</b></p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900 p-6 rounded-2xl text-center shadow-lg relative overflow-hidden mt-4">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
+                        <p class="font-bold text-white text-xl">Islam tidak meminta kita memilih salah satu!</p>
+                        <p class="text-blue-200 mt-2 font-medium">Jadilah hamba yang ahli ibadah (taat Syariat),<br class="hidden md:block"/> sekaligus cerdas & inovatif (memahami Sunatullah).</p>
+                    </div>
+                </div>
+            `,
+
+            // Slide 7: Conclusion
+            () => `
+                <div class="flex flex-col h-full justify-center items-center space-y-8 px-4 md:px-8 py-10 text-center">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-yellow-400 blur-xl opacity-30 rounded-full animate-pulse"></div>
+                        <div class="w-24 h-24 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-full flex items-center justify-center relative border border-yellow-300 shadow-inner">
+                            <i data-lucide="award" class="w-12 h-12 text-yellow-600"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800">Kesimpulan Utama</h2>
+                    
+                    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100 relative max-w-2xl w-full text-center group">
+                        <i data-lucide="quote" class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 text-blue-200 bg-white rotate-180"></i>
+                        <p class="text-xl md:text-2xl text-slate-700 font-serif leading-relaxed italic">
+                            "Sesungguhnya Allah tidak mengubah keadaan sesuatu kaum sehingga mereka <span class="font-bold text-blue-600">mengubah keadaan yang ada pada diri mereka</span> sendiri."
+                        </p>
+                        <p class="mt-6 text-sm font-bold text-slate-400 tracking-widest uppercase">(QS. Ar-Ra'd: 11)</p>
+                    </div>
+                    
+                    <p class="text-slate-600 text-lg mt-8 max-w-lg">
+                        Mulai sekarang, ubah pertanyaannya.<br>Bukan lagi "Mengapa mereka maju?", tapi...<br/>
+                        <span class="block mt-4 text-xl font-bold text-slate-800 p-4 bg-slate-100 rounded-2xl">"Sudahkah aku menjalankan nilai-nilai Islam yang menuntut ilmu, disiplin, dan kerja keras?"</span>
+                    </p>
+                </div>
+            `,
+
+            // Slide 8: Quiz
+            () => {
+                if (state.quizStep < quizData.length) {
+                    const qData = quizData[state.quizStep];
+                    
+                    let optionsHtml = qData.options.map((opt, idx) => {
+                        let btnClass = "border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-slate-700 bg-white";
+                        let iconHtml = '<div class="w-6 h-6 rounded-full border-2 border-slate-300 mr-4 flex-shrink-0 flex items-center justify-center"></div>';
+                        
+                        if (state.showExplanation) {
+                            if (opt.correct) {
+                                btnClass = "border-green-500 bg-green-50 text-green-900 font-bold shadow-md ring-1 ring-green-500";
+                                iconHtml = '<i data-lucide="check-circle-2" class="w-6 h-6 mr-4 text-green-600 flex-shrink-0"></i>';
+                            } else if (state.selectedAnswer === idx) {
+                                btnClass = "border-red-500 bg-red-50 text-red-900 opacity-80";
+                                iconHtml = '<i data-lucide="x-circle" class="w-6 h-6 mr-4 text-red-500 flex-shrink-0"></i>';
+                            } else {
+                                btnClass = "border-slate-100 bg-slate-50 text-slate-400 opacity-50";
+                            }
+                        }
+
+                        return `
+                            <button ${state.showExplanation ? 'disabled' : ''} 
+                                    onclick="window.answerQuiz(${opt.correct}, ${idx})"
+                                    class="w-full text-left p-5 rounded-2xl border-2 transition-all duration-300 flex items-center ${btnClass} group">
+                                ${iconHtml}
+                                <span class="text-lg flex-1">${opt.text}</span>
+                            </button>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="flex flex-col h-full justify-start py-8 px-4 md:px-8 w-full max-w-2xl mx-auto">
+                            <div class="flex justify-between items-end mb-8 border-b border-slate-200 pb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-500 uppercase tracking-widest block mb-1">Evaluasi Akhir</span>
+                                    <h2 class="text-2xl font-bold text-slate-800">Uji Pemahaman 🧠</h2>
+                                </div>
+                                <div class="bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-lg">
+                                    Skor: ${state.score} / ${quizData.length}
+                                </div>
+                            </div>
+
+                            <div class="animate-fade-in-up">
+                                <div class="mb-6">
+                                    <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold mb-4">Pertanyaan ${state.quizStep + 1} dari ${quizData.length}</span>
+                                    <h3 class="text-2xl font-semibold text-slate-800 leading-snug">${qData.q}</h3>
+                                </div>
+                                
+                                <div class="space-y-4 mt-8">
+                                    ${optionsHtml}
+                                </div>
+
+                                ${state.showExplanation ? `
+                                    <div class="mt-8 p-6 bg-blue-50 border border-blue-100 rounded-2xl animate-fade-in-up shadow-sm">
+                                        <div class="flex items-start">
+                                            <i data-lucide="lightbulb" class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-0.5"></i>
+                                            <div>
+                                                <p class="text-sm font-bold text-blue-800 uppercase tracking-wider mb-2">Penjelasan</p>
+                                                <p class="text-slate-700 leading-relaxed">${qData.explanation}</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="window.nextQuestion()" 
+                                                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold text-lg transition-all transform active:scale-[0.98] shadow-md flex justify-center items-center">
+                                            ${state.quizStep === quizData.length - 1 ? 'Lihat Hasil Akhir <i data-lucide="flag" class="w-5 h-5 ml-2"></i>' : 'Lanjut ke Pertanyaan Berikutnya <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>'}
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Result Page
+                    const percentage = Math.round((state.score / quizData.length) * 100);
+                    let resultMsg = "";
+                    let resultColor = "";
+                    
+                    if(percentage === 100) { resultMsg = "Sempurna! Pemahaman yang luar biasa."; resultColor = "text-green-600"; }
+                    else if(percentage > 50) { resultMsg = "Bagus! Kamu memahami konsep dasarnya."; resultColor = "text-blue-600"; }
+                    else { resultMsg = "Mari pelajari lagi agar lebih mantap!"; resultColor = "text-orange-500"; }
+
+                    return `
+                        <div class="flex flex-col h-full justify-center items-center py-8 px-4 md:px-8 w-full max-w-xl mx-auto text-center animate-fade-in-up">
+                            <div class="relative mb-8">
+                                <div class="absolute inset-0 bg-green-400 blur-2xl opacity-20 rounded-full animate-pulse"></div>
+                                <div class="w-32 h-32 mx-auto bg-gradient-to-br from-green-50 to-emerald-100 rounded-full flex items-center justify-center border-4 border-white shadow-xl relative z-10">
+                                    <i data-lucide="medal" class="w-16 h-16 text-green-500"></i>
+                                </div>
+                            </div>
+                            
+                            <h2 class="text-3xl font-extrabold text-slate-800 mb-2">Modul Selesai! 🎉</h2>
+                            <p class="text-slate-500 text-lg">Berikut adalah hasil belajarmu:</p>
+                            
+                            <div class="my-10 p-8 bg-white rounded-3xl shadow-lg border border-slate-100 w-full relative overflow-hidden">
+                                <div class="text-7xl font-black ${resultColor} mb-2">${percentage}%</div>
+                                <p class="text-slate-600 font-medium text-lg">${resultMsg}</p>
+                            </div>
+                            
+                            <button onclick="window.resetApp()" 
+                                    class="flex items-center justify-center w-full bg-slate-900 hover:bg-slate-800 text-white px-6 py-4 rounded-2xl font-bold text-lg transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                                <i data-lucide="rotate-ccw" class="w-5 h-5 mr-2"></i> Ulangi Modul
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        ];
+
+        // ==========================================
+        // RENDER / UI UPDATE LOGIC
+        // ==========================================
+        const renderSlide = () => {
+            const container = document.getElementById('slide-container');
+            
+            // Re-trigger animation
+            container.classList.remove('animate-fade-in-up');
+            void container.offsetWidth; // Trigger reflow
+            
+            // Inject HTML
+            container.innerHTML = slides[state.currentSlide]();
+            
+            // Re-initialize icons
+            lucide.createIcons();
+            
+            container.classList.add('animate-fade-in-up');
+            
+            updateNavigation();
+        };
+
+        const updateNavigation = () => {
+            // Update Progress bar
+            const progress = (state.currentSlide / (slides.length - 1)) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Update Dots
+            const dotsContainer = document.getElementById('slide-dots');
+            if (state.currentSlide < slides.length - 1) { // Hide dots on quiz result
+                let dotsHtml = '';
+                for(let i=0; i<slides.length; i++) {
+                    if(i === state.currentSlide) {
+                        dotsHtml += `<div class="w-6 h-2 bg-blue-500 rounded-full transition-all"></div>`;
+                    } else {
+                        dotsHtml += `<div class="w-2 h-2 bg-slate-300 rounded-full transition-all"></div>`;
+                    }
+                }
+                dotsContainer.innerHTML = dotsHtml;
+            } else {
+                dotsContainer.innerHTML = '';
+            }
+
+            // Update Buttons
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnNextText = document.getElementById('btn-next-text');
+
+            btnPrev.disabled = state.currentSlide === 0;
+            
+            if (state.currentSlide === slides.length - 1) {
+                // Hide nav on Quiz result
+                btnNext.style.display = 'none';
+                btnPrev.style.display = 'none';
+                dotsContainer.style.display = 'none';
+            } else {
+                btnNext.style.display = 'flex';
+                btnPrev.style.display = 'flex';
+                dotsContainer.style.display = 'flex';
+                
+                if (state.currentSlide === slides.length - 2) {
+                    btnNextText.textContent = "Mulai Kuis";
+                    btnNext.classList.replace('bg-blue-600', 'bg-slate-900');
+                    btnNext.classList.replace('hover:bg-blue-700', 'hover:bg-black');
+                } else {
+                    btnNextText.textContent = "Selanjutnya";
+                    btnNext.classList.replace('bg-slate-900', 'bg-blue-600');
+                    btnNext.classList.replace('hover:bg-black', 'hover:bg-blue-700');
+                }
+            }
+        };
+
+        // ==========================================
+        // ACTIONS & EVENT HANDLERS
+        // ==========================================
+        window.startApp = () => {
+            initAudio();
+            playSound('success');
+            document.getElementById('landing-page').classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                document.getElementById('landing-page').style.display = 'none';
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('flex');
+                renderSlide();
+            }, 500);
+        };
+
+        window.nextSlide = () => {
+            if (state.currentSlide < slides.length - 1) {
+                playSound('transition');
+                state.currentSlide++;
+                renderSlide();
+            }
+        };
+
+        window.prevSlide = () => {
+            if (state.currentSlide > 0) {
+                playSound('click');
+                state.currentSlide--;
+                renderSlide();
+            }
+        };
+
+        window.touchFire = () => {
+            state.fireTouched = true;
+            playSound('fail');
+            renderSlide(); // Re-render to show result
+        };
+
+        window.selectStudent = (student) => {
+            if (state.selectedStudent) return; // Prevent changing after selected
+            state.selectedStudent = student;
+            if (student === 'Kenji') {
+                playSound('success');
+            } else {
+                playSound('fail');
+            }
+            renderSlide();
+        };
+
+        window.answerQuiz = (isCorrect, index) => {
+            if (state.showExplanation) return;
+            
+            state.selectedAnswer = index;
+            state.showExplanation = true;
+            
+            if (isCorrect) {
+                playSound('success');
+                state.score++;
+            } else {
+                playSound('fail');
+            }
+            renderSlide();
+        };
+
+        window.nextQuestion = () => {
+            playSound('transition');
+            state.selectedAnswer = null;
+            state.showExplanation = false;
+            state.quizStep++;
+            renderSlide();
+        };
+
+        window.resetApp = () => {
+            playSound('transition');
+            state = {
+                currentSlide: 0,
+                soundEnabled: state.soundEnabled, // Keep sound pref
+                fireTouched: false,
+                selectedStudent: null,
+                quizStep: 0,
+                score: 0,
+                showExplanation: false,
+                selectedAnswer: null
+            };
+            
+            // Show UI elements again
+            document.getElementById('btn-next').style.display = 'flex';
+            document.getElementById('btn-prev').style.display = 'flex';
+            document.getElementById('slide-dots').style.display = 'flex';
+            
+            renderSlide();
+        };
+
+        // Initialize Icons on initial load (for landing page)
+        lucide.createIcons();
+
+    </script>
+</body>
+</html>
